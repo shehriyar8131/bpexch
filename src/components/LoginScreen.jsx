@@ -1,50 +1,37 @@
 import { useRef, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { Button, Container, Form } from 'react-bootstrap'
 
 import LoginField from './LoginField.jsx'
 import LoginFooter from './LoginFooter.jsx'
 
-const USERNAME_RE = /^[a-zA-Z0-9_]{3,20}$/
-const MIN_PASSWORD = 6
-
-export default function LoginScreen({ onLogin }) {
+export default function LoginScreen({ onLogin, redirectTo = '/Admin/Dashboard' }) {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState(null)
-  const [success, setSuccess] = useState(null)
   const [pending, setPending] = useState(false)
   const usernameRef = useRef(null)
   const passwordRef = useRef(null)
+  const navigate = useNavigate()
 
   async function handleSubmit(event) {
     event.preventDefault()
     setError(null)
-    setSuccess(null)
-
-    const name = username.trim()
-
-    if (!USERNAME_RE.test(name) || password.length < MIN_PASSWORD) {
-      setError('Username/Password Incorrect.')
-      return
-    }
-
     setPending(true)
     try {
-      const result = await (onLogin ? onLogin({ username: name, password }) : { error: null })
+      const result = await (onLogin ? onLogin({ username: username.trim(), password }) : { error: null })
       if (result?.error) {
         setError(result.error)
         return
       }
-      setSuccess('Logged in successfully.')
+      navigate(redirectTo)
     } catch {
       setError('Something went wrong. Please try again.')
     } finally {
       setPending(false)
     }
   }
-
-  const busyLabel = pending ? 'Please wait' : 'Login'
 
   return (
     <main className="login-page d-flex flex-wrap align-items-center justify-content-center">
@@ -67,7 +54,7 @@ export default function LoginScreen({ onLogin }) {
               autoComplete="username"
               autoCapitalize="none"
               spellCheck={false}
-              maxLength={20}
+              maxLength={50}
               value={username}
               onChange={(value) => setUsername(value)}
               inputRef={usernameRef}
@@ -88,7 +75,7 @@ export default function LoginScreen({ onLogin }) {
               trailing={
                 <button
                   type="button"
-                  onClick={() => setShowPassword((value) => !value)}
+                  onClick={() => setShowPassword((v) => !v)}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                   aria-pressed={showPassword}
                   className="login-eye"
@@ -100,7 +87,7 @@ export default function LoginScreen({ onLogin }) {
 
             <div className="d-flex flex-wrap justify-content-center w-100">
               <Button type="submit" disabled={pending} className="login-submit">
-                {busyLabel}
+                {pending ? 'Please wait' : 'Login'}
               </Button>
             </div>
 
@@ -108,18 +95,11 @@ export default function LoginScreen({ onLogin }) {
               {pending ? 'Please wait' : ''}
             </p>
 
-            <div className="login-form-msg">
-              {error ? (
-                <p className="login-form-error" role="alert">
-                  {error}
-                </p>
-              ) : null}
-              {!error && success ? (
-                <p className="login-success" role="status">
-                  {success}
-                </p>
-              ) : null}
-            </div>
+            {error && (
+              <div className="login-form-msg">
+                <p className="login-form-error" role="alert">{error}</p>
+              </div>
+            )}
           </Form>
         </div>
       </Container>
