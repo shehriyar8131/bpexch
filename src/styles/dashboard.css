@@ -5,9 +5,10 @@
 
 body {
   margin: 0;
+  padding: 0;
   font-family: 'Poppins', system-ui, sans-serif;
   font-size: 13px;
-  background: #e8e8e8;
+  background: #eef0f1;
 }
 
 a { text-decoration: none; }
@@ -263,7 +264,7 @@ a { text-decoration: none; }
   flex-direction: column;
   flex: 1;
   min-width: 0;
-  background: #e8e8e8;
+  background: #eef0f1;
 }
 
 .dash-content {

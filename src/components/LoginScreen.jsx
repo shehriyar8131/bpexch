@@ -4,6 +4,7 @@ import { Button, Container, Form } from 'react-bootstrap'
 
 import LoginField from './LoginField.jsx'
 import LoginFooter from './LoginFooter.jsx'
+import '../styles/login.css'
 
 export default function LoginScreen({ onLogin, redirectTo = '/Admin/Dashboard' }) {
   const [username, setUsername] = useState('')
