@@ -1,24 +1,24 @@
 import { useRef, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
 import { Button, Container, Form } from 'react-bootstrap'
 
 import LoginField from './LoginField.jsx'
 import LoginFooter from './LoginFooter.jsx'
 import '../styles/login.css'
 
-export default function LoginScreen({ onLogin, redirectTo = '/Admin/Dashboard' }) {
+export default function LoginScreen({ onLogin }) {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState(null)
+  const [success, setSuccess] = useState(null)
   const [pending, setPending] = useState(false)
   const usernameRef = useRef(null)
   const passwordRef = useRef(null)
-  const navigate = useNavigate()
 
   async function handleSubmit(event) {
     event.preventDefault()
     setError(null)
+    setSuccess(null)
     setPending(true)
     try {
       const result = await (onLogin ? onLogin({ username: username.trim(), password }) : { error: null })
@@ -26,7 +26,7 @@ export default function LoginScreen({ onLogin, redirectTo = '/Admin/Dashboard' }
         setError(result.error)
         return
       }
-      navigate(redirectTo)
+      setSuccess('Logged in successfully.')
     } catch {
       setError('Something went wrong. Please try again.')
     } finally {
@@ -96,11 +96,14 @@ export default function LoginScreen({ onLogin, redirectTo = '/Admin/Dashboard' }
               {pending ? 'Please wait' : ''}
             </p>
 
-            {error && (
-              <div className="login-form-msg">
+            <div className="login-form-msg">
+              {error ? (
                 <p className="login-form-error" role="alert">{error}</p>
-              </div>
-            )}
+              ) : null}
+              {!error && success ? (
+                <p className="login-success" role="status">{success}</p>
+              ) : null}
+            </div>
           </Form>
         </div>
       </Container>
