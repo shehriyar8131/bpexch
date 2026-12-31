@@ -13,11 +13,13 @@ export default function DashboardLayout({ children }) {
   }
 
   return (
-    <div className={`dash-root ${sidebarOpen ? 'sidebar-open' : 'sidebar-closed'}`}>
-      <Sidebar open={sidebarOpen} />
-      <div className="dash-main">
-        <Topbar onToggle={() => setSidebarOpen((v) => !v)} onLogout={handleLogout} />
-        <div className="dash-content">{children}</div>
+    <div className="dash-root">
+      <Topbar onToggle={() => setSidebarOpen((v) => !v)} onLogout={handleLogout} />
+      <div className="dash-body">
+        <Sidebar open={sidebarOpen} />
+        <main className="dash-main">
+          <div className="dash-content">{children}</div>
+        </main>
       </div>
     </div>
   )

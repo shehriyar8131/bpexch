@@ -7,20 +7,18 @@ export default function Topbar({ onToggle, onLogout }) {
         </button>
         <span className="dash-topbar-brand">BPEXCH</span>
         <nav className="dash-topnav">
-          <a href="#" className="dash-topnav-link active">Dashboard</a>
+          <a href="#" className="dash-topnav-link dash-topnav-active">Dashboard</a>
           <a href="#" className="dash-topnav-link">Users</a>
           <a href="#" className="dash-topnav-link">Reports</a>
         </nav>
       </div>
       <div className="dash-topbar-right">
-        <span className="dash-user-info">
-          <span className="dash-username">Iqbakpkr (Super Admin)</span>
-          <span className="dash-balance">B: 0</span>
-          <span className="dash-exposure">Exp: -2,025</span>
+        <span className="dash-topbar-user">
+          Iqbakpkr (Super Admin) <i className="bi bi-caret-down-fill dash-caret" />
         </span>
-        <button className="dash-logout-btn" onClick={onLogout}>
-          <i className="bi bi-box-arrow-right" />
-        </button>
+        <span className="dash-topbar-sep">▸</span>
+        <span className="dash-topbar-stat">B: 0</span>
+        <span className="dash-topbar-stat">Exp: <span className="dash-exp">-2,025</span></span>
       </div>
     </header>
   )
