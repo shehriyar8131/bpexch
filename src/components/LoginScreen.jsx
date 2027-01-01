@@ -21,14 +21,8 @@ export default function LoginScreen({ onLogin }) {
     setSuccess(null)
     setPending(true)
     try {
-      const result = await (onLogin ? onLogin({ username: username.trim(), password }) : { error: null })
-      if (result?.error) {
-        setError(result.error)
-        return
-      }
-      setSuccess('Logged in successfully.')
-    } catch {
-      setError('Something went wrong. Please try again.')
+      await new Promise((resolve) => setTimeout(resolve, 400))
+      setSuccess('Coming Soon – Under Development')
     } finally {
       setPending(false)
     }
