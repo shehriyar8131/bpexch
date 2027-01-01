@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Button, Container, Form } from 'react-bootstrap'
 
 import LoginField from './LoginField.jsx'
@@ -9,20 +9,28 @@ export default function LoginScreen({ onLogin }) {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
-  const [error, setError] = useState(null)
-  const [success, setSuccess] = useState(null)
   const [pending, setPending] = useState(false)
+  const [toast, setToast] = useState(null)
+  const toastTimer = useRef(null)
   const usernameRef = useRef(null)
   const passwordRef = useRef(null)
 
+  useEffect(() => {
+    return () => clearTimeout(toastTimer.current)
+  }, [])
+
+  function showToast(message) {
+    clearTimeout(toastTimer.current)
+    setToast(message)
+    toastTimer.current = setTimeout(() => setToast(null), 3000)
+  }
+
   async function handleSubmit(event) {
     event.preventDefault()
-    setError(null)
-    setSuccess(null)
     setPending(true)
     try {
       await new Promise((resolve) => setTimeout(resolve, 400))
-      setSuccess('Coming Soon – Under Development')
+      showToast('Coming Soon – Under Development')
     } finally {
       setPending(false)
     }
@@ -87,20 +95,16 @@ export default function LoginScreen({ onLogin }) {
             </div>
 
             <p className="visually-hidden" role="status" aria-live="polite">
-              {pending ? 'Please wait' : ''}
+              {toast || (pending ? 'Please wait' : '')}
             </p>
-
-            <div className="login-form-msg">
-              {error ? (
-                <p className="login-form-error" role="alert">{error}</p>
-              ) : null}
-              {!error && success ? (
-                <p className="login-success" role="status">{success}</p>
-              ) : null}
-            </div>
           </Form>
         </div>
       </Container>
+
+      <div className="login-toast" role="status" aria-live="polite" aria-hidden={toast ? 'false' : 'true'}>
+        <i className="bi bi-hourglass-split login-toast-icon" aria-hidden="true" />
+        <span>{toast}</span>
+      </div>
 
       <LoginFooter />
     </main>
